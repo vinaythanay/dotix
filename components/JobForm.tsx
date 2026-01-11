@@ -47,12 +47,17 @@ export default function JobForm() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-semibold text-gray-800 mb-4">Create New Job</h2>
+    <div className="bg-white rounded-lg shadow-sm border border-slate-200 p-6">
+      <div className="mb-6">
+        <h2 className="text-2xl font-semibold text-slate-900 mb-1">
+          Create New Job
+        </h2>
+        <p className="text-sm text-slate-500">Add a new background task to the queue</p>
+      </div>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="taskName" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="taskName" className="block text-sm font-medium text-slate-700 mb-2">
             Task Name
           </label>
           <input
@@ -61,13 +66,13 @@ export default function JobForm() {
             required
             value={formData.taskName}
             onChange={(e) => setFormData({ ...formData, taskName: e.target.value })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
             placeholder="e.g., Send Email Report"
           />
         </div>
 
         <div>
-          <label htmlFor="payload" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="payload" className="block text-sm font-medium text-slate-700 mb-2">
             Payload (JSON)
           </label>
           <textarea
@@ -76,20 +81,20 @@ export default function JobForm() {
             value={formData.payload}
             onChange={(e) => setFormData({ ...formData, payload: e.target.value })}
             rows={6}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
+            className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-mono text-sm transition-colors bg-slate-50"
             placeholder='{"key": "value"}'
           />
         </div>
 
         <div>
-          <label htmlFor="priority" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="priority" className="block text-sm font-medium text-slate-700 mb-2">
             Priority
           </label>
           <select
             id="priority"
             value={formData.priority}
             onChange={(e) => setFormData({ ...formData, priority: e.target.value as any })}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors bg-white"
           >
             <option value="Low">Low</option>
             <option value="Medium">Medium</option>
@@ -98,13 +103,13 @@ export default function JobForm() {
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+          <div className="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-md text-sm">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded">
+          <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-md text-sm">
             Job created successfully!
           </div>
         )}
@@ -112,7 +117,7 @@ export default function JobForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-indigo-600 text-white font-medium py-2.5 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {loading ? 'Creating...' : 'Create Job'}
         </button>
