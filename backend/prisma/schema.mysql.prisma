@@ -1,0 +1,29 @@
+// MySQL Schema - Use this for production/MySQL setup
+// To use MySQL: 
+// 1. Copy this file to schema.prisma
+// 2. Update DATABASE_URL in .env to your MySQL connection string
+// 3. Run: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id        Int      @id @default(autoincrement())
+  taskName  String   @db.VarChar(255)
+  payload   Json
+  priority  String   @db.VarChar(50) // Low, Medium, High
+  status    String   @default("pending") @db.VarChar(50) // pending, running, completed
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([priority])
+  @@map("jobs")
+}
+
